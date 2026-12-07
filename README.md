@@ -1,8 +1,8 @@
-## NAME : Dinesh S
-## REGISTER NO: 212224230129
-## EX. NO.1
-## DATE : 04-12-2026
-## Introduction to Kaggle and Data preprocessing
+<H3> NAME : KISHORE.R </H3>
+<H3> REGISTER NO. : 212224230129</H3>
+<H3>EX. NO.1</H3>
+<H3>DATE : 20-11-2026</H3>
+<H1 ALIGN =CENTER> Introduction to Kaggle and Data preprocessing</H1>
 
 ## AIM:
 
@@ -29,7 +29,6 @@ Another aspect is that the data set should be formatted in such a way that more 
 
 
 ## ALGORITHM:
-
 STEP 1:Importing the libraries<BR>
 STEP 2:Importing the dataset<BR>
 STEP 3:Taking care of missing data<BR>
@@ -38,62 +37,71 @@ STEP 5:Normalizing the data<BR>
 STEP 6:Splitting the data into test and train<BR>
 
 ##  PROGRAM:
-```
-from google.colab import files
-import pandas as pd
+```python
+# Importing Libraries
 import io
 from sklearn.preprocessing import StandardScaler
 from sklearn.preprocessing import MinMaxScaler
 from sklearn.model_selection import train_test_split
+df=pd.read_csv("Churn_Modelling.csv",index_col="RowNumber")         # Read the dataset from drive
+df.head()
+```
 
-df=pd.read_csv(r"/content/Churn_Modelling.csv")
-print(df)
+```python
+ # Finding Missing Values
+df.isnull().sum()
+```
 
-x=df.iloc[:,:-1].values
-print(x)
+```python
+ # Check For Duplicates
+print(df.duplicated().sum())
+```
 
-y=df.iloc[:,-1].values
-print(y)
+```python
+# Remove Unnecessary Columns
+df=df.drop(['Surname', 'Geography','Gender'], axis=1) 
+# Normalize the dataset
+scaler=StandardScaler()                                
+df=pd.DataFrame(scaler.fit_transform(df))
+df.head()
+```
 
-print(df.isnull().sum())
+```python
+# Split the dataset into input and output
+X,Y=df.iloc[:,:-1].values ,df.iloc[:,-1].values  
 
-df.fillna(df.mean(numeric_only=True).round(1), inplace=True)
-print(df.isnull().sum())
-y=df.iloc[:,-1].values
-print(y)
+ # Splitting the data for training & Testing
+print('Input:\n',X,'\nOutput:\n',Y) 
+Xtrain,Xtest,Ytrain,Ytest = train_test_split(X, Y, test_size=0.2)  
 
-df.duplicated()
+# X Train and Test
+print("Xtrain:\n" ,Xtrain, "\nXtest:\n", Xtest)    
 
-print(df['EstimatedSalary'].describe())
-
-# Select only numeric columns for scaling
-numeric_cols = df.select_dtypes(include=['number']).columns
-df_numeric = df[numeric_cols]
-
-scaler=MinMaxScaler()
-df1=pd.DataFrame(scaler.fit_transform(df_numeric))
-print(df1)
-X_train,X_test,y_train,y_test=train_test_split(x,y,test_size=0.2)
-
-print(X_train)
-print(len(X_train))
-print(X_test)
-print(len(X_test))
+# Y Train and Test
+print("\nYtrain:\n" ,Ytrain, "\nYtest:\n", Ytest)                   
 ```
 
 
-
 ## OUTPUT:
+### DATASET:
+<img width="1237" height="268" alt="image" src="https://github.com/user-attachments/assets/3fbe55e6-6f00-42d3-ad53-ad6cd69c122c" />
 
-<img width="1108" height="723" alt="image" src="https://github.com/user-attachments/assets/ad6dc5ba-7891-4102-aaec-b2ade598aa9d" />
+### NULL VALUES:
+<img width="241" height="504" alt="image" src="https://github.com/user-attachments/assets/26cd09ee-eab1-4185-af2c-fd5a4442a983" />
 
-<img width="1435" height="715" alt="image" src="https://github.com/user-attachments/assets/b2ebfbc4-560c-411b-b5c8-ab7f214919af" />
 
-<img width="1488" height="721" alt="image" src="https://github.com/user-attachments/assets/346ae4a9-96e1-4896-b87d-21f85802b755" />
 
-<img width="1617" height="738" alt="image" src="https://github.com/user-attachments/assets/987e5713-f537-4b5e-b66a-7d834f84d8f4" />
+### NORMALIZED DATA:
+<img width="878" height="202" alt="image" src="https://github.com/user-attachments/assets/b22ae1fa-c8d7-4659-bc37-5e8597ce73ca" />
+
+
+### DATA SPLITTING and TRAIN AND TEST DATA:
+<img width="628" height="816" alt="image" src="https://github.com/user-attachments/assets/f70e3de0-0c84-4fd7-9096-627c42efd2e5" />
+
+<img width="592" height="136" alt="image" src="https://github.com/user-attachments/assets/1fd95e6b-eeca-4170-a331-3122e7d39526" />
 
 
 ## RESULT:
 Thus, Implementation of Data Preprocessing is done in python  using a data set downloaded from Kaggle.
+
 
